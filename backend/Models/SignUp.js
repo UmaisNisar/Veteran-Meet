@@ -48,7 +48,7 @@ const signupSchema = new moongose.Schema({
     signupSchema.methods.generateAuthToken = async function()
     {
         try {
-                let tokenLogin = jwt.sign({_id:this._id}, process.env.SECRET_KEY);
+                let tokenLogin = jwt.sign({_id:this._id}, process.env.SECRET_KEY_USER);
                 this.tokens = this.tokens.concat({token:tokenLogin});
                 await this.save();
                 return tokenLogin;

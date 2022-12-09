@@ -17,7 +17,7 @@ const LoginForm = () => {
      const navigate = useNavigate();
     const handleSubmit1 = () =>
     {
-            navigate("/signup");
+            navigate("/vsignup");
     }
 
 

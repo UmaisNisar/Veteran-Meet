@@ -1,7 +1,6 @@
 import { Avatar, Grid,Paper,TextareaAutosize, TextField, FormControlLabel, Checkbox, Button, Typography, Link } from "@mui/material";
 import React, {useEffect, useState} from "react";
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import '../style/loginform.css'
 import axios from "axios";
 
 
@@ -35,7 +34,7 @@ const textStyle = {margin: '3px 0'}
                       <Avatar style={avatarStyle}><LockOutlinedIcon/></Avatar>
                       <h2>View Posts</h2>
                   </Grid>  
-                  {posts.map((post)=>
+                  {[...posts].reverse().map((post)=>
                         (
 <>
                   <Typography sx={{ fontWeight: 400 }} variant="h6">

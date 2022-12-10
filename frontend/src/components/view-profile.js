@@ -1,7 +1,7 @@
 import { Avatar, Grid,Paper,TextareaAutosize, TextField, FormControlLabel, Checkbox, Button, Typography, Link } from "@mui/material";
 import React, {useEffect, useState} from "react";
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import '../style/loginform.css'
+
 import axios from "axios";
 
 
@@ -13,9 +13,11 @@ const ViewProfile = ()=>
     const [gender, setGender] = useState("");
     const [phoneno, setPhoneNo]= useState("");
     const [profession, setProfession]= useState("");
+    const [ posts, setPosts] = useState([]);
+    const [comment, setComment] = useState();
+    const [image , setImage] = useState("");
     
-    
-    useEffect(()=>
+    const getCuurentUser = () =>
     {
       let logintoken = localStorage.getItem("logintoken")
       console.log(logintoken);
@@ -31,14 +33,37 @@ const ViewProfile = ()=>
                 setProfession(res.data.profession);
         }).catch (err=> {
             console.log(err) })
+    }
+
+    const getCurrUserPosts=() =>
+    {
+      axios.get("http://localhost:5000/post/getposts")
+          .then(res=> {
+                  console.log(res.data)
+                  //setName(res.data.name);
+                  //setComment(res.data.comment);
+                  //setImage(res.data.image);
+                  //console.log(res.data.comment);
+                  setPosts(res.data)
+          }).catch (err=> {
+              console.log(err) })
+      }
+    
+
+    useEffect(()=>
+    {
+      getCuurentUser();
+      getCurrUserPosts();
     });
    
+
 
     const paperStyle = {padding : 20, height: '50vh', width: 450,
     margin: '180px 10px 200px 240px'}
 const avatarStyle = {backgroundColor: '#4169e1'}
 const btStyle = {margin: '30px 0px 12px'}
 const textStyle = {margin: '3px 0'}
+    
     return (
         <Grid>
          <Paper elevation={15} style={paperStyle}>
@@ -66,8 +91,29 @@ const textStyle = {margin: '3px 0'}
                     </Typography>
                     <Typography sx={{ fontWeight: 400 }} variant="h6">
                        Profession: {profession}
+
+
                     </Typography>
-                    
+
+                    {posts.map((post) => {
+                  if (post.name ==  name ) {
+                  return(
+                <>
+                <Typography sx={{ fontWeight: 400 }} variant="h6">
+                    Comment: {post.comment}
+                </Typography>
+
+                <img
+                    src={post.image}
+                    style={{ height: "200px", width: "400px", class: "center", borderRadous: "50%" }}
+                />
+
+
+            </>
+                          
+                    );
+            }
+})}                  
                   
         </Paper>
        </Grid>

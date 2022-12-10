@@ -7,7 +7,7 @@ import axios from "axios";
 const ViewPosts =() =>
 
 {
-
+  const [ orgname , setOrgName] = useState("");
   const [ name , setName] = useState("");
   const [ venue, setVenue] = useState("");
   const [ interests ,setInterests] = useState("");
@@ -39,6 +39,9 @@ const textStyle = {margin: '3px 0'}
                   {[...events].reverse().map((event)=>
                         (
 <>
+<Typography sx={{ fontWeight: 400 }} variant="h6">
+                   Organization Name:   {event.orgname}   
+                  </Typography>  
                   <Typography sx={{ fontWeight: 400 }} variant="h6">
                     Event Name:   {event.name}   
                   </Typography>

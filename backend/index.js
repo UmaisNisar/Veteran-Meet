@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 //const fileUpload = require('express-fileupload')
-//require('dotenv').config();
+require('dotenv').config();
 
 
 const app = express();
@@ -14,7 +14,7 @@ app.use(express.json({limit: '50mb'}));
 //console.log(db);
 //const uri = process.env.DATABASE;
 //mongoose.connect(uri);
-mongoose.connect("mongodb+srv://aliahmadjan:12345@learnlive.jucalqx.mongodb.net/VeteranMeet?retryWrites=true&w=majority");
+mongoose.connect(process.env.MONGODB_URI);
 const connection = mongoose.connection;
 connection.once('open', () => {
   
@@ -77,12 +77,3 @@ app.listen(port, () => {
     console.log(`Server is running on port: ${port}`);
 });
 
-/*
-mongoose.connect("mongodb+srv://aliahmadjan:12345@cluster0.j5u9lxj.mongodb.net/me?retryWrites=true&w=majority", {
-  useNewUrlParser: true,
-  useCreateIndex: true,
-  useUnifiedTopology: true,
-  useFindAndModify: false
-}). then( () => {
-  console.log("MongoDB connection established successfully");
-}).catch((error) => console.log(`No connection`)); */
